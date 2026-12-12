@@ -1,0 +1,32 @@
+{
+  "_note": "One rule written twice: training/kt_service/store.py _status and tools/tas-catalog.mjs statusOf (which checks make a row ok, which lap counts a track may have). training/tests/test_catalog.py and tests/tas-catalog.test.mjs both run these cases, so the two cannot drift apart unnoticed. Cases carry no stamps (the Python side ignores stamps) and a stored status of ok (the Python side starts from it).",
+  "required": { "tracks": ["load", "parity", "finish", "trainer"], "karts": ["data", "parity"] },
+  "cases": [
+    { "name": "all track checks pass, 2 laps", "kind": "tracks", "expect": "ok",
+      "row": { "status": "ok", "laps": 2, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "a required check is missing", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": 2, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true } } } },
+    { "name": "a required check failed", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": 2, "checks": { "load": { "pass": true }, "parity": { "pass": false }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "pass must be true, not truthy", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": 2, "checks": { "load": { "pass": true }, "parity": { "pass": "yes" }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "1 lap is the smallest accepted", "kind": "tracks", "expect": "ok",
+      "row": { "status": "ok", "laps": 1, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "5 laps is the largest accepted", "kind": "tracks", "expect": "ok",
+      "row": { "status": "ok", "laps": 5, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "0 laps", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": 0, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "6 laps", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": 6, "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "no lap count", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "lap count as text", "kind": "tracks", "expect": "unverified",
+      "row": { "status": "ok", "laps": "2", "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } } },
+    { "name": "kart with both checks needs no lap count", "kind": "karts", "expect": "ok",
+      "row": { "status": "ok", "checks": { "data": { "pass": true }, "parity": { "pass": true } } } },
+    { "name": "kart with a missing check", "kind": "karts", "expect": "unverified",
+      "row": { "status": "ok", "checks": { "data": { "pass": true } } } },
+    { "name": "a lap count never matters for a kart", "kind": "karts", "expect": "ok",
+      "row": { "status": "ok", "laps": 99, "checks": { "data": { "pass": true }, "parity": { "pass": true } } } }
+  ]
+}

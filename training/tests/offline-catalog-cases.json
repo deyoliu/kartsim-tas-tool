@@ -1,0 +1,33 @@
+{
+  "_note": "One view written three times: Catalog.to_json (training/kt_service/model.py), offlineCatalog (tools/tas-train-proxy.mjs) and offline_catalog (app/src/train.rs) turn the rows of training/catalog.json into the catalog the page's menu reads. test_catalog.py, tests/tas-catalog.test.mjs and the cargo test of app/src/train.rs all turn `table` into `view`, so the three cannot drift apart unnoticed. Rows are consistent on purpose (the Python side recomputes the status from the checks).",
+  "table": {
+    "format": 2,
+    "required": { "tracks": ["load", "parity", "finish", "trainer"], "karts": ["data", "parity"] },
+    "tracks": [
+      { "id": "a_R01", "name": "甲一", "theme": "a", "themeTitle": "A 主題", "type": "speed", "laps": 3, "status": "ok", "pending": null,
+        "checks": { "load": { "pass": true }, "parity": { "pass": true }, "finish": { "pass": true }, "trainer": { "pass": true } } },
+      { "id": "a_I01", "name": "甲二", "theme": "a", "themeTitle": "A 主題", "type": "item", "laps": 2, "status": "unverified",
+        "pending": { "code": "no-finish-yet", "text": "還沒有完賽" }, "checks": { "load": { "pass": true } } },
+      { "id": "b_R01", "name": "乙一", "theme": "b", "themeTitle": "B 主題", "status": "unverified", "checks": {} },
+      { "id": "c_R01", "name": "丙一", "theme": "c", "themeTitle": "C 主題", "type": "speed", "laps": 2, "status": "excluded",
+        "exclude": { "code": "no-laps", "reason": "沒有圈數" }, "checks": {} }
+    ],
+    "karts": [
+      { "id": 7, "name": "車七", "status": "ok", "pending": null, "checks": { "data": { "pass": true }, "parity": { "pass": true } } },
+      { "id": 8, "name": "車八", "status": "unverified", "pending": { "code": "x", "text": "資料不齊" }, "checks": {} },
+      { "id": 9, "name": "車九", "status": "excluded", "exclude": { "code": "not-offered", "reason": "沒有列入可選的車" }, "checks": {} }
+    ]
+  },
+  "view": {
+    "themes": { "a": "A 主題", "b": "B 主題" },
+    "tracks": [
+      { "id": "a_R01", "name": "甲一", "laps": 3, "theme": "a", "type": "speed", "status": "ok", "note": null },
+      { "id": "a_I01", "name": "甲二", "laps": 2, "theme": "a", "type": "item", "status": "unverified", "note": "還沒有完賽" },
+      { "id": "b_R01", "name": "乙一", "laps": 2, "theme": "b", "type": "speed", "status": "unverified", "note": null }
+    ],
+    "karts": [
+      { "id": 7, "name": "車七", "status": "ok", "note": null },
+      { "id": 8, "name": "車八", "status": "unverified", "note": "資料不齊" }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+/* 安裝畫面：蓋住整個工具的一張卡片，字都在 15 px 以上。配色全用變數，換配色不用動這裡。 */
+.install { position: fixed; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); }
+.inst-card { width: min(780px, 100%); padding: 40px 48px; display: flex; flex-direction: column; gap: 28px; overflow: visible; }
+.inst-title { margin: 0; font-size: 32px; font-weight: 800; }
+.inst-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--gap); }
+.inst-tiles .st { background: var(--surface2); border-radius: calc(var(--r) - 6px); padding: 14px 20px; min-width: 0; }
+.inst-tiles .lb { font-size: 15px; color: var(--muted); font-weight: 600; }
+.inst-tiles .v { font-size: 40px; margin-top: 2px; white-space: nowrap; }
+.inst-run { display: flex; flex-direction: column; gap: 14px; }
+.inst-percent { font-size: 76px; }
+.inst-bar { height: 16px; background: var(--surface2); border-radius: 8px; overflow: hidden; }
+.inst-bar > div { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+.inst-step { font-size: 18px; color: var(--muted); font-weight: 600; min-height: 1.45em; }
+.inst-error { margin: 0; font-size: 18px; font-weight: 600; color: var(--bad); }
+.inst-go { align-self: flex-start; height: 54px; padding: 0 40px; font-size: 18px; }
+@media (max-height: 800px) {
+  .inst-card { padding: 28px 36px; gap: 20px; }
+  .inst-title { font-size: 28px; }
+  .inst-tiles .v { font-size: 32px; }
+  .inst-percent { font-size: 56px; }
+}

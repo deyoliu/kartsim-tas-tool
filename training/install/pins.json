@@ -1,0 +1,77 @@
+{
+  "_note": "The one place that names every version the installer downloads (issue #23) and the step table (what the page lists). install.py reads all of it; app/src/install.rs reads the python pin and the step list. Change a pin: bump revision, fix size and sha256 (sha256sum of the file), run tools/tas-install-check.mjs on the secondary. 'download' and 'disk' are bytes: disk counts what the step adds on disk after it is done (the archive of 'source' is deleted after unpacking, so its peak is higher; the margin covers that and the training saves). Sizes marked 'estimate' in docs are guesses; the rest are measured 2026-12-08.",
+  "revision": "2026-12-10.1",
+  "marginBytes": 1610612736,
+
+  "python": {
+    "version": "3.13.17",
+    "_note": "NuGet package 'python' (published by the Python Software Foundation): a full CPython layout (python.exe, Lib with venv and ensurepip, DLLs, bundled pip) as a plain zip. No registry, no installer, no admin, and it never touches a Python the user already has (the python.org installer would modify an installed Python of the same minor version).",
+    "file": "python.3.13.17.nupkg",
+    "size": 14826465,
+    "sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+    "urls": [
+      "https://api.nuget.org/v3-flatcontainer/python/3.13.17/python.3.13.17.nupkg",
+      "https://www.nuget.org/api/v2/package/python/3.13.17"
+    ]
+  },
+
+  "node": {
+    "version": "v24.12.0",
+    "file": "node-v24.12.0-win-x64.zip",
+    "size": 36361909,
+    "sha256": "9c125f61ae947b52e779095830f9cac267846a043ef7192183c84016aaad2812",
+    "urls": [
+      "https://nodejs.org/dist/v24.12.0/node-v24.12.0-win-x64.zip",
+      "https://registry.npmmirror.com/-/binary/node/v24.12.0/node-v24.12.0-win-x64.zip",
+      "https://mirrors.huaweicloud.com/nodejs/v24.12.0/node-v24.12.0-win-x64.zip"
+    ]
+  },
+
+  "packages": {
+    "torch": {
+      "version": "2.15.0+cpu",
+      "file": "torch-2.15.0+cpu-cp313-cp313-win_amd64.whl",
+      "size": 126626022,
+      "sha256": "086f79c78c941b428410dc15f898ce2420a4580ae6983ea314692d71ce76c619",
+      "urls": [
+        "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-win_amd64.whl",
+        "https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-win_amd64.whl"
+      ]
+    },
+    "numpy": "numpy==2.4.6",
+    "msvcRuntime": "msvc-runtime==14.51.36231",
+    "indexes": ["https://pypi.org/simple", "https://mirrors.aliyun.com/pypi/simple"]
+  },
+
+  "trainer": {
+    "repo": "kbl13350/KartSim",
+    "commit": "af8aefb1740548e44321ca7cb0f88daa0af4c277",
+    "_note": "GitHub's source archive of that commit (351 MB, of which client/ and kart-train/ are used, and the two picture folders of KartSim's admin page, server-go/admin-ui/src/assets/{track,vehicle}-previews, 95 MB in 1908 files: the game's track cards and kart cards for the tool's pickers; plain git files, not LFS, so they come out of this same download; counts and sizes read from GitHub's tree of this commit 2026-12-10). The server builds it on the fly: no Content-Length, no Range, so an interrupted download of this one file starts again. The sha256 was identical on two downloads.",
+    "file": "KartSim-af8aefb.zip",
+    "size": 351494462,
+    "sha256": "d8875291bca0a7c74cfaf12d3c66965bd1684b554fdbc8e56e0c26fa910cf3ed",
+    "urls": [
+      "https://github.com/kbl13350/KartSim/archive/af8aefb1740548e44321ca7cb0f88daa0af4c277.zip",
+      "https://gh-proxy.com/https://github.com/kbl13350/KartSim/archive/af8aefb1740548e44321ca7cb0f88daa0af4c277.zip",
+      "https://ghfast.top/https://github.com/kbl13350/KartSim/archive/af8aefb1740548e44321ca7cb0f88daa0af4c277.zip"
+    ],
+    "keep": ["client/", "kart-train/", "server-go/admin-ui/src/assets/track-previews/", "server-go/admin-ui/src/assets/vehicle-previews/"]
+  },
+
+  "packs": {
+    "_note": "The game's resource packs: downloaded from kartweb.app only (the GitHub LFS source of upstream's fetch_packs.py is billed to the KartSim author). The list, sizes and sha256 are upstream's own kart-train/webclone/probe2/___p3553_resources.json, which arrives with 'source'.",
+    "estimateBytes": 4714938629
+  },
+
+  "steps": [
+    { "id": "python",      "label": "Python 執行環境",           "download": 14826465,   "disk": 100000000 },
+    { "id": "node",        "label": "Node.js",                   "download": 36361909,   "disk": 210000000 },
+    { "id": "packages",    "label": "訓練用的運算套件",           "download": 165000000,  "disk": 640000000 },
+    { "id": "source",      "label": "官方訓練器程式",             "download": 351494462,  "disk": 456000000 },
+    { "id": "client-deps", "label": "遊戲物理程式與套件",         "download": 100000000,  "disk": 450000000 },
+    { "id": "site",        "label": "遊戲網頁檔案",               "download": 50000000,   "disk": 100000000 },
+    { "id": "packs",       "label": "遊戲資源包",                 "download": 4714938629, "disk": 4714938629 },
+    { "id": "patches",     "label": "訓練器補丁（連噴）",         "download": 0,          "disk": 500000000 },
+    { "id": "trial",       "label": "試跑一次",                   "download": 0,          "disk": 50000000 }
+  ]
+}

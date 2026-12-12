@@ -1,0 +1,2 @@
+// build.rs compiles this only when icon.ico exists (tools/tas-icon.ps1 makes it; not in git).
+1 ICON "icon.ico"

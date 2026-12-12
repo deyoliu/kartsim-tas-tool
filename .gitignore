@@ -1,0 +1,41 @@
+# 第三方 repo 與原版資源（有版權，不上傳）
+external/
+# 訓練輸出、模型
+runs/
+*.zip
+# 環境與快取
+.venv/
+__pycache__/
+.pytest_cache/
+# 可行性測算的賽道衍生資料
+track.json
+lines_*.json
+paths_*.json
+mincurv.json
+tools/kart-visual/
+参考资料/
+tas/node_modules/
+# Rust 核心的建置輸出與比對用的大型資料（kart-core/tools/gen-math-cases.mjs 產生）
+kart-core/target/
+kart-core/data/
+
+# TAS 頁面打包輸出（exe 建置時嵌入）、exe 建置輸出與成品
+tas/dist/
+app/target/
+/TAS工具.exe
+
+# exe 與分頁圖示：用本機跑跑 KartRider.exe 的原圖示做的（tools/tas-icon.ps1），有版權不上傳
+app/icon.ico
+tas/favicon.ico
+
+# 訓練服務：這台電腦的訓練器位置（每台不同），以及 #23 安裝訓練環境的位置
+training/trainer.json
+training/runtime/
+
+# 狀態表的寫入鎖與暫存（tools/tas-catalog.mjs，#24）
+training/catalog.json.lock
+training/catalog.json.*.tmp
+
+# 擁有者電腦上的一次性捷徑（#3 改名、看介面試作版），不進 repo
+/改名成kartrider-tas-tool.bat
+/看介面試作版.bat

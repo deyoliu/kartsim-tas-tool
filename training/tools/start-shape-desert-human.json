@@ -1,0 +1,13 @@
+{
+  "source": "desert human record 1:49.84 (李宰赫, 先驅者 迅, B站 BV1tZJVzSE3C), read every 0.1 s with TAS repo tools/tas-video-frames.mjs (runs/ref-video/xun-start/, race s = video s - 6.96 by the HUD timer). Swing 1 LEFT (minimap arrow yawed left from 1.34 s, gauge bar 0 at 1.34 s to about 0.62 at 1.85 s, 237 to 202 km/h); up re-press about 2.1 s (orange small-boost flame at video 9.10, 202 to 233 km/h); swing 2 RIGHT 2.15-2.9 s (arrow yawed right, gauge 0.62 to full at about 2.94 s, 235 to 210 km/h); nitro at about 3.0 s (HUD boost counter 0 to 1 between video 9.90 and 10.00, bolt lit, 214 to 261 km/h by 3.9 s). Keys per swing as the physics needs them (the gauge is committed when the drift is released; a swing is drift + steer, then both arrows with drift held, then drift released and the other arrow): drift pressed about 0.25 s before the yaw shows. Pre-roll = 116.480's own first 69 frames (its start boost). Frames are 16 ms.",
+  "pre": 69,
+  "first try": "30 + 18 frames of drift per swing (the visible slide lengths taken as key lengths) spun the kart (slip 89 degrees, 222 to 96 km/h at 1.8 s, a wall): the slide outlasts the keys, so the drift keys are shorter than the slide the video shows",
+  "phases": [
+    { "frames": 20, "steer": 1, "drift": 1, "note": "swing 1: left + drift, 1.10-1.42 s" },
+    { "frames": 12, "steer": 3, "drift": 1, "note": "both arrows (counter-steer), drift held, to 1.62 s; the slide runs on to about 1.85 s" },
+    { "frames": 30, "steer": 2, "drift": 0, "repress": 29, "note": "drift released (gauge committed), right arrow; up re-pressed at 2.10 s in the exit window (the small boost of video 9.10)" },
+    { "frames": 26, "steer": 2, "drift": 1, "note": "swing 2: right + drift, 2.11-2.53 s" },
+    { "frames": 14, "steer": 3, "drift": 1, "note": "both arrows, drift held, to 2.75 s" },
+    { "frames": 12, "steer": 1, "drift": 0, "note": "drift released (slot fills, video: full at 2.94 s), left arrow to straighten; nitro on the first ready frame" }
+  ]
+}

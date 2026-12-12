@@ -1,0 +1,7 @@
+# Install torch first from the CPU index (MLP PPO runs faster on CPU than GPU):
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+stable-baselines3>=2.4
+gymnasium
+tensorboard
+pytest

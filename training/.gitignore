@@ -1,0 +1,25 @@
+# 第三方 repo 與原版資源（有版權，不上傳）
+external/
+# 訓練輸出、模型
+runs/
+*.zip
+# 環境與快取
+.venv/
+__pycache__/
+.pytest_cache/
+# 可行性測算的賽道衍生資料
+track.json
+lines_*.json
+paths_*.json
+mincurv.json
+tools/kart-visual/
+参考资料/
+tas/node_modules/
+# Rust 核心的建置輸出與比對用的大型資料（kart-core/tools/gen-math-cases.mjs 產生）
+kart-core/target/
+kart-core/data/
+
+# TAS 頁面打包輸出（exe 建置時嵌入）、exe 建置輸出與成品
+tas/dist/
+app/target/
+/TAS工具.exe

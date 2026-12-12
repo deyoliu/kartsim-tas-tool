@@ -1,0 +1,10 @@
+{
+  "name": "kartsim-tas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "TAS 工具的瀏覽器介面：用 external/KartSim/client 的 vite 與 three（路徑別名），不另外安裝套件。",
+  "scripts": {
+    "dev": "node ../external/KartSim/client/node_modules/vite/bin/vite.js --config vite.config.mjs"
+  }
+}

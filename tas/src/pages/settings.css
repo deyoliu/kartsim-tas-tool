@@ -1,0 +1,20 @@
+/* 設定頁：一列一張卡，左邊名稱、右邊一排按鈕。 */
+.page.page-settings { display: block; overflow: auto; }
+.set-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.set-wrap .set-row { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 24px 28px; overflow: visible; }
+.set-label { font-size: 20px; font-weight: 700; }
+.seg { display: inline-flex; gap: 4px; padding: 5px; justify-self: start; background: var(--surface2); border-radius: var(--rb); }
+.seg button { height: 50px; padding: 0 28px; background: none; color: var(--muted); font-size: 17px; font-weight: 700; }
+.seg button.on { background: var(--accent); color: var(--onAccent); }
+.seg button:disabled { opacity: .5; }
+/* 上游帳號：兩個輸入框加儲存與清除，一排放不下就換行。輸入框的底是 surface2，卡片是 surface。 */
+.up-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.up-field { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+.up-in { width: 230px; }
+.up-in::placeholder { color: var(--muted); opacity: 1; }
+.up-in:disabled { opacity: .5; }
+@media (max-height: 800px) {
+  .set-wrap { gap: 10px; padding-bottom: 12px; }
+  .set-wrap .set-row { padding: 8px 24px; }
+  .seg button { height: 40px; }
+}

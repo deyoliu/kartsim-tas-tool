@@ -1,0 +1,192 @@
+/* 配色只是一組 CSS 變數（:root[data-theme=…]），版面只是 CSS（各頁的 [data-ed=…] 等）；這個檔放配色、外殼（狀態列、頁籤）與共用的小零件。
+   每一頁自己的 CSS 在 pages/<頁>.css。字都在 15 px 以上。 */
+
+/* ---- 配色：五套，每一套只是下面這一組變數（#29 第二段）。頁面與零件只用變數，不看是哪一套。
+   scheme       color-scheme：表單控制項與捲軸跟著亮或暗
+   bg surface surface2   頁面底、卡片、卡片上的控制項與凹槽（surface2 要和 surface 看得出差別）
+   text muted            字、次要的字
+   accent onAccent       主色與它上面的字；accent2 onAccent2 是第二色（氮氣、小噴）與它上面的字
+   good bad line         好、壞、細線
+   shadow r rb rt        卡片陰影、卡片圓角、按鈕圓角、頁籤圓角
+   ns nw numfont         數字的斜體、粗細、字型
+   statusBg statusFg     最上面的狀態列；statusOn statusOnFg 是狀態列上按下去的按鈕
+   tabbar tabFg tabOnBg tabOnFg   最下面的頁籤列
+   viewBg                遊戲畫面還沒載入時的底色
+   預設（沒有 data-theme）是賽車。 */
+:root, :root[data-theme=race] {
+  color-scheme: light;
+  --bg: #f4f1ec; --surface: #ffffff; --surface2: #f0ebe4; --text: #1a1a1a; --muted: #6e665d;
+  --accent: #ff4b1f; --onAccent: #ffffff; --accent2: #1463ff; --onAccent2: #ffffff; --good: #12a150; --bad: #d6361f; --line: #ece6dd;
+  --shadow: 0 8px 24px rgba(90, 45, 10, .08);
+  --r: 24px; --rb: 999px; --rt: 18px;
+  --ns: italic; --nw: 800; --numfont: 'Bahnschrift', 'Segoe UI', sans-serif;
+  --statusBg: linear-gradient(90deg, #ff4b1f, #ee6400); --statusFg: #ffffff; --statusOn: #ffffff; --statusOnFg: #ff4b1f;
+  --tabbar: #1a1a1a; --tabFg: #c9c1b7; --tabOnBg: #ff4b1f; --tabOnFg: #ffffff;
+  --viewBg: #2a1d17;
+}
+:root[data-theme=sky] {
+  color-scheme: light;
+  --bg: #eef2f7; --surface: #ffffff; --surface2: #e7edf5; --text: #14213d; --muted: #5f6b7d;
+  --accent: #2563eb; --onAccent: #ffffff; --accent2: #f59e0b; --onAccent2: #14213d; --good: #16a34a; --bad: #d92d20; --line: #e3e8ef;
+  --shadow: 0 1px 2px rgba(20, 33, 61, .05), 0 6px 18px rgba(20, 33, 61, .06);
+  --r: 16px; --rb: 12px; --rt: 12px;
+  --ns: normal; --nw: 700; --numfont: 'Segoe UI', 'Microsoft JhengHei UI', sans-serif;
+  --statusBg: #ffffff; --statusFg: #14213d; --statusOn: #2563eb; --statusOnFg: #ffffff;
+  --tabbar: #dfe6ef; --tabFg: #5f6b7d; --tabOnBg: #ffffff; --tabOnFg: #2563eb;
+  --viewBg: #1e293b;
+}
+:root[data-theme=mint] {
+  color-scheme: light;
+  --bg: #edf5f1; --surface: #ffffff; --surface2: #e2eee8; --text: #10302a; --muted: #557069;
+  --accent: #0c8a68; --onAccent: #ffffff; --accent2: #7c5cff; --onAccent2: #ffffff; --good: #0c8a68; --bad: #c8372d; --line: #dcebe4;
+  --shadow: 0 1px 3px rgba(16, 48, 42, .07);
+  --r: 14px; --rb: 14px; --rt: 12px;
+  --ns: normal; --nw: 700; --numfont: 'Segoe UI', 'Microsoft JhengHei UI', sans-serif;
+  --statusBg: #10302a; --statusFg: #e8f5ef; --statusOn: #e8f5ef; --statusOnFg: #10302a;
+  --tabbar: #dcebe4; --tabFg: #557069; --tabOnBg: #ffffff; --tabOnFg: #0c8a68;
+  --viewBg: #14302b;
+}
+:root[data-theme=night] {
+  color-scheme: dark;
+  --bg: #0e1320; --surface: #161d2e; --surface2: #212a42; --text: #e9eef8; --muted: #8d9ab5;
+  --accent: #5aa9ff; --onAccent: #08111f; --accent2: #ffb648; --onAccent2: #08111f; --good: #4ade80; --bad: #ff7b72; --line: #232d45;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  --r: 16px; --rb: 12px; --rt: 12px;
+  --ns: normal; --nw: 600; --numfont: 'Segoe UI', 'Microsoft JhengHei UI', sans-serif;
+  --statusBg: #0a0e18; --statusFg: #e9eef8; --statusOn: #5aa9ff; --statusOnFg: #08111f;
+  --tabbar: #0a0e18; --tabFg: #8d9ab5; --tabOnBg: #161d2e; --tabOnFg: #5aa9ff;
+  --viewBg: #05080f;
+}
+:root[data-theme=neon] {
+  color-scheme: dark;
+  --bg: #140f22; --surface: #1f1834; --surface2: #2d2449; --text: #f6f2ff; --muted: #a99ec8;
+  --accent: #ff2d87; --onAccent: #ffffff; --accent2: #21d4c6; --onAccent2: #140f22; --good: #3ee08f; --bad: #ff6b6b; --line: #2c2347;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --r: 22px; --rb: 999px; --rt: 18px;
+  --ns: italic; --nw: 800; --numfont: 'Bahnschrift', 'Segoe UI', sans-serif;
+  --statusBg: linear-gradient(90deg, #ff2d87, #7b3cff); --statusFg: #ffffff; --statusOn: #ffffff; --statusOnFg: #7b3cff;
+  --tabbar: #0c0816; --tabFg: #a99ec8; --tabOnBg: #ff2d87; --tabOnFg: #ffffff;
+  --viewBg: #07040e;
+}
+/* 大小跟配色無關 */
+:root { --status-h: 56px; --tabs-h: 62px; --gap: 16px; }
+@media (max-height: 800px) { :root { --status-h: 48px; --tabs-h: 54px; --gap: 12px; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 16px/1.45 "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; overflow: hidden; }
+#app { display: grid; grid-template-rows: var(--status-h) minmax(0, 1fr) var(--tabs-h); height: 100%; }
+[hidden] { display: none !important; }
+
+/* ---- 共用零件：按鈕、輸入、卡片、數字 */
+button, select, input, textarea { font: inherit; color: inherit; }
+button, a.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: var(--rb); background: var(--surface2); color: var(--text); font-weight: 600; white-space: nowrap; flex: none; cursor: pointer; text-decoration: none; }
+button:hover:not(:disabled), a.btn:hover { filter: brightness(.96); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); color: var(--onAccent); }
+select { height: 44px; padding: 0 12px; border: 0; border-radius: var(--rb); background: var(--surface2); }
+input[type=text], input[type=password], input[type=number], input[type=search] { height: 44px; padding: 0 16px; border: 0; border-radius: calc(var(--r) - 8px); background: var(--surface2); min-width: 0; }
+input[type=number] { width: 96px; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+textarea { padding: 12px 14px; border: 0; border-radius: calc(var(--r) - 8px); background: var(--surface2); }
+progress { accent-color: var(--accent); }
+.card { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 20px; min-width: 0; min-height: 0; overflow: hidden; }
+.ct { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.n { font-family: var(--numfont); font-style: var(--ns); font-weight: var(--nw); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.n small { font-family: inherit; font-style: normal; font-weight: 600; font-size: 15px; color: var(--muted); margin-left: 6px; }
+small { font-size: 15px; }
+.dim { color: var(--muted); } .pad { padding: 6px 8px; } .grow { flex: 1; min-width: 0; } .ok { color: var(--good); } .bad { color: var(--bad); }
+.row { display: flex; gap: 8px; align-items: center; margin: 8px 0; } .row.wrap { flex-wrap: wrap; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 8px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- 外殼：最上面的細狀態列、四個頁面、最下面的頁籤 */
+.status { display: flex; align-items: center; gap: 36px; padding: 0 24px; background: var(--statusBg); color: var(--statusFg); white-space: nowrap; overflow: hidden; }
+.status .who { height: auto; padding: 4px 10px; margin: 0 -10px; background: none; color: inherit; font-size: 18px; font-weight: 700; border-radius: 10px; }
+.status .who:hover:not(:disabled) { background: color-mix(in srgb, currentColor 20%, transparent); filter: none; }
+.status .who:disabled { opacity: 1; cursor: default; }
+.status .sb-lite { height: auto; margin-left: auto; padding: 4px 16px; background: none; color: inherit; border: 2px solid color-mix(in srgb, currentColor 60%, transparent); font-size: 16px; font-weight: 700; border-radius: 10px; }
+.status .sb-lite:hover { background: color-mix(in srgb, currentColor 20%, transparent); filter: none; }
+.status .sb-lite.on { background: var(--statusOn); border-color: var(--statusOn); color: var(--statusOnFg); }
+/* 輕量：沒有遊戲畫面，重播的格子不要，其他頁面的畫面格留空 */
+[data-lite] .tr-replay, [data-lite] .view16 { display: none; }
+.sb-stat em { font-style: normal; margin-right: 10px; font-size: 15px; }
+.sb-stat b { font-size: 21px; }
+.pages { position: relative; min-height: 0; overflow: hidden; }
+/* 沒顯示的頁只是看不見：版面大小照舊，遊戲畫面的 iframe 不會被縮成 0 */
+.page { position: absolute; inset: 0; padding: var(--gap) 20px; display: grid; gap: var(--gap); min-height: 0; visibility: hidden; }
+.page.on { visibility: visible; }
+.tabs { display: flex; align-items: flex-start; gap: 6px; padding: 0 20px; background: var(--tabbar); }
+.tab { height: calc(var(--tabs-h) - 10px); min-width: 168px; padding: 0 30px; border-radius: 0 0 var(--rt) var(--rt); background: transparent; color: var(--tabFg); font-size: 18px; font-weight: 700; }
+.tab.on { background: var(--tabOnBg); color: var(--tabOnFg); box-shadow: inset 0 3px 0 var(--accent); }
+.toast { position: fixed; left: 50%; bottom: calc(var(--tabs-h) + 24px); transform: translateX(-50%) translateY(10px); max-width: 80vw; background: var(--text); color: var(--bg); padding: 12px 26px; border-radius: var(--rb); font-size: 17px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 900; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+
+/* ---- 載入中 */
+.overlay { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.overlay.in-view { position: absolute; z-index: 4; background: rgba(20, 12, 8, .88); color: #fff; }
+.load-box { width: 360px; text-align: center; font-size: 17px; }
+.load-bar { margin-top: 10px; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.overlay.in-view .load-bar { background: rgba(255, 255, 255, .2); }
+.load-bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+/* ---- 音量（在設定頁）：不套通用 input 的外觀，WebView2 把軌道畫滿整個框，圓鈕只在內容區走（#14） */
+.volume-box { display: inline-flex; align-items: center; gap: 12px; }
+.volume-box .mute { width: 52px; padding: 0; font-size: 20px; }
+.volume-box .volume { width: 280px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--accent); }
+
+/* ---- 對話框：選賽道與車、確認 */
+.modal-back { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(20, 12, 8, .5); }
+.modal { min-width: 420px; max-width: 92vw; max-height: 90vh; overflow: auto; background: var(--surface); border-radius: var(--r); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+.modal-title { font-size: 20px; font-weight: 700; }
+.modal-x { width: 44px; padding: 0; font-size: 22px; }
+.modal-body { padding: 18px 22px; }
+.picker-note { color: var(--muted); margin-bottom: 12px; }
+.picker .modal-body { min-width: min(900px, 88vw); }
+.picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.picker-head { display: flex; align-items: center; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+.picker-count { color: var(--muted); margin-bottom: 8px; }
+.pick-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pick-search { min-width: 200px; }
+.pick-only-label { display: inline-flex; align-items: center; gap: 6px; }
+.pick-list { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow-y: auto; padding-right: 4px; }
+.pick-item { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 1px; justify-items: start; height: auto; padding: 8px 16px; border-radius: 16px; text-align: left; font-weight: 400; white-space: normal; }
+/* The game's own picture on the left, as tall as the two text lines; a row with no picture keeps only the text. */
+.pick-item > .pick-img { grid-row: 1 / span 2; align-self: center; width: 96px; height: 56px; object-fit: contain; border-radius: 8px; background: var(--surface2); }
+.pick-kart > .pick-img { width: 84px; }
+.pick-item > :not(.pick-img) { grid-column: 2; min-width: 0; }
+.pick-item > .pick-name { align-self: end; }
+.pick-item > :not(.pick-img):not(.pick-name) { align-self: start; }
+.pick-item:not(:has(.pick-img)) { column-gap: 0; }
+.pick-item.sel { background: var(--accent); color: var(--onAccent); }
+.pick-item.sel .picker-trained { color: inherit; }
+.pick-item.active .pick-name::after { content: '　編輯中'; font-weight: 400; }
+.pick-item.locked { opacity: .55; cursor: not-allowed; }
+.pick-name { font-size: 17px; font-weight: 700; }
+.pick-locked, .picker-trained { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pick-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pick-summary { font-size: 17px; }
+.pick-go { font-weight: 700; padding: 0 26px; }
+.confirm .modal-body { min-width: 380px; }
+.confirm-text { margin-bottom: 16px; font-size: 18px; }
+.row.end { justify-content: flex-end; margin-bottom: 0; }
+.confirm-list .modal-body { min-width: 460px; max-width: 640px; }
+.confirm-group-title { font-weight: 700; margin: 6px 0 2px; color: var(--muted); } .confirm-items { margin: 0 0 8px; padding-left: 22px; }
+
+/* ---- 清單：存檔與分支 */
+.sub-title { padding: 12px 4px 4px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 6px; }
+.item { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; padding: 8px 12px; border-radius: 16px; background: var(--surface2); }
+.item .grow { flex: 1 1 96px; min-width: 96px; cursor: pointer; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item.active { background: var(--accent); color: var(--onAccent); }
+.item.active .dim, .item.active .ok { color: inherit; }
+.item button { height: 32px; padding: 0 12px; background: var(--surface); } /* 列本身是 surface2：按鈕用 surface 才看得出邊 */
+.pick { width: 20px; height: 20px; margin: 0; flex: none; }
+.swatch { width: 14px; height: 14px; border-radius: 7px; flex: none; }
+.del-bar { margin-top: 0; } .del-bar button { height: 36px; padding: 0 14px; font-size: 15px; } .del-note { margin-left: 6px; }
+
+
+/* ---- 遊戲畫面框（編輯器與訓練頁的重播）：16:9，大小由 fitView16 以整數像素給。圓角取小一點：畫面四個角的 HUD 要和遊戲自己的畫面逐格對得上 */
+.view16 { position: absolute; width: 0; height: 0; background: var(--viewBg); border-radius: 8px; overflow: hidden; }
+.game-frame { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; } /* 不讓遊戲接到使用者的鍵盤和滑鼠：按鍵只由 driver 送 */
