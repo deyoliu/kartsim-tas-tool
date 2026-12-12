@@ -27,6 +27,7 @@ const name = opt('name', 'kartsim-tas-tool');
 const out = path.resolve(opt('out', path.join(project, 'runs/release')));
 const stage = path.join(out, name);
 const url = opt('url');
+const version = fs.existsSync(path.join(tracked, 'VERSION')) ? fs.readFileSync(path.join(tracked, 'VERSION'), 'utf8').trim() : ''; // the release's name, tools/tas-publish.ps1 reads the same file
 
 const posix = p => p.split(path.sep).join('/');
 function walk(dir, base = dir, found = []) {
@@ -108,7 +109,7 @@ fs.writeFileSync(path.join(stage, 'external/KartSim/mirror/README.txt'), crlf([
   '遊戲資源不在這裡。第一次開啟工具時，它會把需要的資源下載到 training\\runtime。',
 ]));
 fs.writeFileSync(path.join(stage, '說明.txt'), crlf([
-  'KartSim TAS 工具',
+  `KartSim TAS 工具${version ? ` ${version}` : ''}`,
   '',
   '1. 雙擊「TAS工具.exe」。',
   '2. 第一次開啟會出現「準備訓練環境」。按「開始準備」。要下載約 5 GB，需要約 9 GB 的硬碟空間。',
@@ -124,7 +125,11 @@ for (const f of banned) console.error(`must not be published: ${f}`);
 
 if (!missing && !banned.length) {
   const made = spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
-    'Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::CreateFromDirectory($env:PACK_FROM, $env:PACK_TO, [IO.Compression.CompressionLevel]::Optimal, $true, [Text.Encoding]::UTF8)'],
+    // entry by entry: CreateFromDirectory of Windows PowerShell's .NET writes "\" between folders, which only Windows tools read as folders
+    'Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem; $from = $env:PACK_FROM; $top = Split-Path $from -Leaf;'
+    + ' $zip = [IO.Compression.ZipFile]::Open($env:PACK_TO, [IO.Compression.ZipArchiveMode]::Create, [Text.Encoding]::UTF8);'
+    + " try { foreach ($f in Get-ChildItem -LiteralPath $from -Recurse -File) { $name = $top + '/' + $f.FullName.Substring($from.Length + 1).Replace([string][char]92, '/');"
+    + ' [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $name, [IO.Compression.CompressionLevel]::Optimal) } } finally { $zip.Dispose() }'],
     { windowsHide: true, encoding: 'utf8', env: { ...process.env, PACK_FROM: stage, PACK_TO: `${stage}.zip` } });
   if (made.status !== 0) { console.error(`zip failed: ${made.stderr}`); missing++; }
 }

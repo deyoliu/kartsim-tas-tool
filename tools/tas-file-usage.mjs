@@ -16,7 +16,7 @@ const ROOTS = [
   /^tools\/remote_exe_test\.sh$/, /^tools\/kartsim-upgrade\.ps1$/,
   // JS baselines the Rust core is compared against, and the physics benchmark #8 measured with.
   /^tools\/track-structure\.mjs$/, /^tools\/bench-physics\.mjs$/, /^tests\/fast-query\.test\.mjs$/,
-  /^(AGENTS|CLAUDE|HANDOFF|README)\.md$/, /^\.git(ignore|attributes)$/,
+  /^(AGENTS|CLAUDE|HANDOFF)\.md$/, /^README(\.[A-Za-z-]+)?\.md$/, /^VERSION$/, /^\.git(ignore|attributes)$/,
   /^docs\/(tas-design|rust-exe-plan|secondary-machine)\.md$/,
   /^docs\/images\/[^/]+\.png$/, // README.md's screenshots: a doc names them, and docs only count as roots
   /^pytest\.ini$/, /^requirements\.txt$/,
